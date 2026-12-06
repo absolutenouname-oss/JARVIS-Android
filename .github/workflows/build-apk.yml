@@ -49,7 +49,9 @@ jobs:
           SDK_DIR="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
           echo "ANDROID_HOME=$SDK_DIR" >> "$GITHUB_ENV"
           echo "$SDK_DIR/platform-tools" >> "$GITHUB_PATH"
+          set +o pipefail
           yes | "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" --licenses
+          set -o pipefail
           "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Set up Gradle
